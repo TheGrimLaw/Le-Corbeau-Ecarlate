@@ -1,0 +1,65 @@
+{
+  "name": "corbeau-ecarlate-launcher",
+  "productName": "Le Corbeau Ecarlate",
+  "version": "1.0.0",
+  "description": "Launcher Minecraft pour Le_Corbeau_Ecarlate",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "publish": "electron-builder --publish always"
+  },
+  "author": "TheGrimLaw",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "electron-updater": "^6.1.7",
+    "fs-extra": "^11.1.1",
+    "minecraft-launcher-core": "^3.17.3",
+    "minecraft-server-util": "^5.4.4"
+  },
+  "devDependencies": {
+    "electron": "^41.2.1",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.corbeauecarlate.launcher",
+    "productName": "Le Corbeau Ecarlate",
+    "artifactName": "Le_Corbeau_Ecarlate.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "renderer.html",
+      "renderer.js",
+      "preload.js",
+      "*.png",
+      "*.jpg",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon-home.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Le Corbeau Ecarlate"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "TheGrimLaw",
+      "repo": "Le-Corbeau-Ecarlate"
+    }
+  }
+}
