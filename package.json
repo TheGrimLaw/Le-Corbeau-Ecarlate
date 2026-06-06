@@ -1,7 +1,7 @@
 {
   "name": "corbeau-ecarlate-launcher",
   "productName": "Le Corbeau Ecarlate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Launcher Minecraft pour Le_Corbeau_Ecarlate",
   "main": "main.js",
   "scripts": {
