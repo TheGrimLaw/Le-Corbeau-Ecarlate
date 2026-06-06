@@ -18,16 +18,23 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
             background-color: #2C0F20;
-            
             color: #fff;
             height: 100vh;
             width: 100vw;
             overflow: hidden;
-            display: flex;
             text-shadow: 0 0 10px rgba(195, 111, 255, 0.8), 0 0 20px rgba(195, 111, 255, 0.4);
         }
+
+        #app-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1920px;
+            height: 1080px;
+            display: flex;
+            transform-origin: top left;
+        }
         
-        /* SIDEBAR - 100% Transparente, sans ligne */
         .sidebar {
             width: 80px;
             background: transparent;
@@ -76,10 +83,8 @@
         .sidebar-icon:hover img { transform: scale(1.1); }
         .sidebar-icon.active img { filter: drop-shadow(0 0 10px rgba(220, 3, 51, 0.9)) sepia(1) hue-rotate(-50deg) saturate(5); }
         
-        /* STRUCTURE */
-        .main { flex: 1; display: flex; flex-direction: column; height: 100vh; position: relative; }
+        .main { flex: 1; display: flex; flex-direction: column; height: 100%; position: relative; }
         
-        /* HEADER - SOLUTION ANTI-BUG ELECTRON */
         .header { 
             height: 50px; 
             background: transparent; 
@@ -148,7 +153,6 @@
         }
         .page.active { display: flex; }
 
-        /* INPUT ET BOUTONS */
         #username { 
             flex: 1; 
             padding: 15px; 
@@ -192,7 +196,6 @@
             display: none;
         }
 
-        /* MODS & ELEMENTS */
         .scroll-container { 
             width: 100%; 
             max-width: 600px; 
@@ -245,105 +248,119 @@
     </style>
 </head>
 <body>
-    <div class="sidebar">
-        <div class="sidebar-icon active" data-page="home" data-tooltip="Accueil"><img src="corbeau.png"></div>
-        <div class="sidebar-icon" data-page="mods" data-tooltip="Gestion des Mods"><img src="icon-mods.png"></div>
-        <div class="sidebar-icon" data-page="files" data-tooltip="Dossiers du Jeu"><img src="icon-files.png"></div>
-        <div class="sidebar-icon" data-page="shop" data-tooltip="Boutique"><img src="icon-shop.png"></div>
-        <div class="sidebar-icon" id="discord-btn" data-tooltip="Rejoindre le Discord"><img src="discord.png"></div>
-        <div class="sidebar-icon" data-page="settings" data-tooltip="Paramètres RAM"><img src="icon-settings.png"></div>
-    </div>
     
-    <div class="main">
-        <div class="header">
-            <!-- LE BLOC MAGIQUE -->
-            <div style="position: absolute; top: 0; left: 0; width: calc(100% - 150px); height: 100%; -webkit-app-region: drag; z-index: 1;"></div>
-            
-            <div class="header-title" style="position: relative; z-index: 2; pointer-events: none;">LE CORBEAU ÉCARLATE</div>
-            
-            <div class="header-right">
-                <button class="header-btn" onclick="minimizeApp()">─</button>
-                <button class="header-btn" id="close-btn-hover" onclick="closeApp()">✕</button>
-            </div>
+    <div id="app-wrapper">
+        <div class="sidebar">
+            <div class="sidebar-icon active" data-page="home" data-tooltip="Accueil"><img src="corbeau.png"></div>
+            <div class="sidebar-icon" data-page="mods" data-tooltip="Gestion des Mods"><img src="icon-mods.png"></div>
+            <div class="sidebar-icon" data-page="files" data-tooltip="Dossiers du Jeu"><img src="icon-files.png"></div>
+            <div class="sidebar-icon" data-page="shop" data-tooltip="Boutique"><img src="icon-shop.png"></div>
+            <div class="sidebar-icon" id="discord-btn" data-tooltip="Rejoindre le Discord"><img src="discord.png"></div>
+            <div class="sidebar-icon" data-page="settings" data-tooltip="Paramètres RAM"><img src="icon-settings.png"></div>
         </div>
         
-        <div class="content-wrapper">
-            <!-- ACCUEIL -->
-            <div class="page active" id="home">
-                <img src="corbeau.png" style="width:650px; margin-bottom:30px; margin-top:-30px;">
-                <h1 style="font-size:42px; margin-bottom:10px">LE CORBEAU ÉCARLATE</h1>
-                <div style="width:100%; max-width:600px">
-                    <p style="color:#C36FFF; margin-bottom:15px; font-size:18px;" id="launch-status">DRESSEUR CONNECTÉ</p>
-                    <div style="display:flex; flex-direction:column; align-items: flex-end;">
-                        <div style="display:flex; gap:10px; margin-bottom:5px; width: 100%;">
-                            <input type="text" id="username" placeholder="Pseudo...">
-                            <button id="login-btn">OK</button>
-                        </div>
-                        <span class="logout-link" id="logout-btn">Changer de compte</span>
-                    </div>
-                    <button class="play-btn" id="play-btn" disabled style="margin-top: 20px;">COMMENCER L'AVENTURE</button>
-                    
-                    <div id="prog-wrap" style="width: 100%; max-width: 600px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 10px; display: none;">
-                        <div id="prog-fill" style="height: 100%; width: 0%; background: #DC0333; box-shadow: 0 0 10px #DC0333; transition: 0.3s;"></div>
-                    </div>
+        <div class="main">
+            <div class="header">
+                <div style="position: absolute; top: 0; left: 0; width: calc(100% - 150px); height: 100%; -webkit-app-region: drag; z-index: 1;"></div>
+                
+                <div class="header-title" style="position: relative; z-index: 2; pointer-events: none;">LE CORBEAU ÉCARLATE</div>
+                
+                <div class="header-right">
+                    <button class="header-btn" onclick="minimizeApp()">─</button>
+                    <button class="header-btn" onclick="maximizeApp()">□</button>
+                    <button class="header-btn" id="close-btn-hover" onclick="closeApp()">✕</button>
                 </div>
             </div>
-
-            <!-- MODS -->
-            <div class="page" id="mods">
-                <h2 style="margin-bottom:10px">MODS NÉCESSAIRES</h2>
-                <div class="scroll-container" id="mods-list">
-                </div>
-                <button class="download-btn" id="download-all-mods">TÉLÉCHARGER LES MODS MANQUANTS</button>
-                <p id="download-status" style="margin-top:10px; font-size:14px; color:#C36FFF;"></p>
-            </div>
-
-            <!-- FICHIERS DE JEU -->
-            <div class="page" id="files">
-                <h2 style="margin-bottom:10px">DOSSIERS DU JEU</h2>
-                <div class="scroll-container">
-                    <div class="item-row" id="open-minecraft" style="cursor:pointer">
-                        <div style="display:flex; align-items:center;">
-                            <img src="icon-files.png" style="width:24px; height:24px; margin-right:15px;">
-                            Accéder au dossier .minecraft
+            
+            <div class="content-wrapper">
+                <div class="page active" id="home">
+                    <img src="corbeau.png" style="width:650px; margin-bottom:30px; margin-top:-30px;">
+                    <h1 style="font-size:42px; margin-bottom:10px">LE CORBEAU ÉCARLATE</h1>
+                    <div style="width:100%; max-width:600px">
+                        <p style="color:#C36FFF; margin-bottom:15px; font-size:18px;" id="launch-status">DRESSEUR CONNECTÉ</p>
+                        <div style="display:flex; flex-direction:column; align-items: flex-end;">
+                            <div style="display:flex; gap:10px; margin-bottom:5px; width: 100%;">
+                                <input type="text" id="username" placeholder="Pseudo...">
+                                <button id="login-btn">OK</button>
+                            </div>
+                            <span class="logout-link" id="logout-btn">Changer de compte</span>
                         </div>
-                    </div>
-                    <div class="item-row" id="open-mods-folder" style="cursor:pointer">
-                        <div style="display:flex; align-items:center;">
-                            <img src="icon-files.png" style="width:24px; height:24px; margin-right:15px;">
-                            Dossier des Mods
-                        </div>
-                    </div>
-                    <!-- CORRECTION DE L'ID ICI -->
-                    <div class="item-row" id="open-resourcepacks" style="cursor:pointer">
-                        <div style="display:flex; align-items:center;">
-                            <img src="icon-files.png" style="width:24px; height:24px; margin-right:15px;">
-                            Dossier des Resourcepacks
+                        <button class="play-btn" id="play-btn" disabled style="margin-top: 20px;">COMMENCER L'AVENTURE</button>
+                        
+                        <div id="prog-wrap" style="width: 100%; max-width: 600px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 10px; display: none;">
+                            <div id="prog-fill" style="height: 100%; width: 0%; background: #DC0333; box-shadow: 0 0 10px #DC0333; transition: 0.3s;"></div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- BOUTIQUE -->
-            <div class="page" id="shop"><h2>Boutique bientôt disponible...</h2></div>
-
-            <!-- PARAMETRES -->
-            <div class="page" id="settings">
-                <h1 style="font-size:60px; letter-spacing: 5px; margin-bottom:10px">PARAMÈTRES</h1>
-                <p style="color:#C36FFF; opacity: 1; margin-bottom:120px">Mémoire allouée - 8Go recommandé</p>
-                <div class="ram-controls">
-                    <button class="ram-btn" id="ram-minus">-</button>
-                    <div class="ram-display"><span id="ram-val">6</span>Go</div>
-                    <button class="ram-btn" id="ram-plus">+</button>
+                <div class="page" id="mods">
+                    <h2 style="margin-bottom:10px">MODS NÉCESSAIRES</h2>
+                    <div class="scroll-container" id="mods-list">
+                    </div>
+                    <button class="download-btn" id="download-all-mods">TÉLÉCHARGER LES MODS MANQUANTS</button>
+                    <p id="download-status" style="margin-top:10px; font-size:14px; color:#C36FFF;"></p>
                 </div>
-                <button id="save-settings" style="background:linear-gradient(135deg, #DC0333, #811B32); color:#fff; border:1px solid rgba(195,111,255,0.4); padding:12px 60px; font-family:inherit; cursor:pointer; border-radius:8px;">VALIDER LA CONFIGURATION</button>
+
+                <div class="page" id="files">
+                    <h2 style="margin-bottom:10px">DOSSIERS DU JEU</h2>
+                    <div class="scroll-container">
+                        <div class="item-row" id="open-minecraft" style="cursor:pointer">
+                            <div style="display:flex; align-items:center;">
+                                <img src="icon-files.png" style="width:24px; height:24px; margin-right:15px;">
+                                Accéder au dossier .minecraft
+                            </div>
+                        </div>
+                        <div class="item-row" id="open-mods-folder" style="cursor:pointer">
+                            <div style="display:flex; align-items:center;">
+                                <img src="icon-files.png" style="width:24px; height:24px; margin-right:15px;">
+                                Dossier des Mods
+                            </div>
+                        </div>
+                        <div class="item-row" id="open-resourcepacks" style="cursor:pointer">
+                            <div style="display:flex; align-items:center;">
+                                <img src="icon-files.png" style="width:24px; height:24px; margin-right:15px;">
+                                Dossier des Resourcepacks
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page" id="shop"><h2>Boutique bientôt disponible...</h2></div>
+
+                <div class="page" id="settings">
+                    <h1 style="font-size:60px; letter-spacing: 5px; margin-bottom:10px">PARAMÈTRES</h1>
+                    <p style="color:#C36FFF; opacity: 1; margin-bottom:120px">Mémoire allouée - 8Go recommandé</p>
+                    <div class="ram-controls">
+                        <button class="ram-btn" id="ram-minus">-</button>
+                        <div class="ram-display"><span id="ram-val">6</span>Go</div>
+                        <button class="ram-btn" id="ram-plus">+</button>
+                    </div>
+                    <button id="save-settings" style="background:linear-gradient(135deg, #DC0333, #811B32); color:#fff; border:1px solid rgba(195,111,255,0.4); padding:12px 60px; font-family:inherit; cursor:pointer; border-radius:8px;">VALIDER LA CONFIGURATION</button>
+                </div>
             </div>
+            
+            <div class="footer"><span id="player-status">CHARGEMENT DES DRESSEURS...</span></div>
         </div>
-        
-        <div class="footer"><span id="player-status">CHARGEMENT DES DRESSEURS...</span></div>
-    </div>
-
+    </div> 
+    
     <script>
+        function ajusterEchelle() {
+            const wrapper = document.getElementById('app-wrapper');
+            const scaleX = window.innerWidth / 1920;
+            const scaleY = window.innerHeight / 1080;
+            const scale = Math.min(scaleX, scaleY); 
+            
+            wrapper.style.transform = `scale(${scale})`;
+            
+            const left = (window.innerWidth - (1920 * scale)) / 2;
+            const top = (window.innerHeight - (1080 * scale)) / 2;
+            wrapper.style.left = `${left}px`;
+            wrapper.style.top = `${top}px`;
+        }
+
+        window.addEventListener('DOMContentLoaded', ajusterEchelle);
+        window.addEventListener('resize', ajusterEchelle);
+
         const { ipcRenderer, shell } = require('electron');
         const path = require('path');
         const os = require('os');
@@ -352,6 +369,11 @@
 
         function minimizeApp() {
             ipcRenderer.send('window-minimize');
+        }
+
+        // Cette fonction manquait dans le script
+        function maximizeApp() {
+            ipcRenderer.send('window-maximize');
         }
 
         function closeApp() {

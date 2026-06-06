@@ -18,8 +18,6 @@ const CONFIG = {
     modpackVersion: "1.21.1",
     fabricVersion: "0.17.2",
     modsJsonURL: "https://raw.githubusercontent.com/TheGrimLaw/GRIM/refs/heads/main/mods.json",
-    windowWidth: 1782,
-    windowHeight: 1002,
 };
 
 let mainWindow;
@@ -166,28 +164,26 @@ async function syncMods(sendProgress) {
 // --- FENÊTRE PRINCIPALE ---
 function createWindow() {
     mainWindow = new BrowserWindow({
-        width: CONFIG.windowWidth, 
-        height: CONFIG.windowHeight,
-        minWidth: 920, 
-        minHeight: 620,
-        frame: false,
+        width: 1280,      
+        height: 720,
+        frame: false,     
         backgroundColor: '#0a0a0a',
         icon: path.join(__dirname, 'corbeau.png'),
+        resizable: true,  
         webPreferences: { 
             nodeIntegration: true,
             contextIsolation: false
         },
     });
     
-    // Ajout de l'instruction pour maximiser la fenêtre au démarrage
-    mainWindow.maximize();
-    
+    // On charge le fichier (sans maximiser de force pour la rapidité)
     mainWindow.loadFile(path.join(__dirname, 'renderer.html'));
     
     mainWindow.webContents.on('did-finish-load', () => {
         mainWindow.webContents.executeJavaScript(`
             window.launcher = {
                 minimize: () => { require('electron').ipcRenderer.send('window-minimize'); },
+                maximize: () => { require('electron').ipcRenderer.send('window-maximize'); },
                 close: () => { require('electron').ipcRenderer.send('window-close'); }
             };
         `);
@@ -221,6 +217,16 @@ app.on('activate', () => {
 // --- IPC HANDLERS ---
 ipcMain.on('window-minimize', () => {
     if (mainWindow) mainWindow.minimize();
+});
+
+ipcMain.on('window-maximize', () => {
+    if (mainWindow) {
+        if (mainWindow.isMaximized()) {
+            mainWindow.unmaximize();
+        } else {
+            mainWindow.maximize();
+        }
+    }
 });
 
 ipcMain.on('window-close', () => {
